@@ -111,13 +111,12 @@ return {
     -- you can set set configuration options here
     config = function()
       vim.g.zenbones_darken_comments = 45
-      vim.o.background = "light"
     end,
   },
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "vesper",
+      colorscheme = require("config.theme").load,
     },
   },
 }
