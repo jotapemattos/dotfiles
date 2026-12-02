@@ -42,7 +42,14 @@ end, { desc = "Open parent directory in floating window" })
 map("n", "<leader>E", "<cmd>Neotree toggle buffers<cr>", { desc = "Toggle Buffers Explorer" })
 
 -- Telescope
-map("n", "<C-p>", "<cmd>Telescope find_files<cr>")
+map("n", "<C-p>", function()
+  local cwd = vim.fs.root(0, ".git") or LazyVim.root.git()
+  if cwd == vim.uv.os_homedir() or cwd == "/" then
+    vim.notify("Open a project file or directory before searching.", vim.log.levels.INFO)
+    return
+  end
+  require("telescope.builtin").find_files({ cwd = cwd })
+end, { desc = "Find project files" })
 map("n", "<leader>fw", "<cmd>Telescope live_grep<cr>")
 map("n", "<leader>fa", "<cmd>Telescope live_grep_args<cr>")
 map("n", "<leader>fx", "<cmd>Telescope find_files find_command=rg,--ignore,--hidden,--files,--glob=.env<cr>")
